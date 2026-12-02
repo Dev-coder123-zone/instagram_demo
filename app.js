@@ -19,7 +19,7 @@ const {
 
 // session base authetication and authorization because it is fast and secure
 app.use(session({
-    secret:process.env.SESSION_SECRET_KEY,
+    secret:process.env.SESSION_SECRET_KEY || "this is my secret key developer testing mode" ,
     resave:false,
     saveUninitialized:true
 }));
