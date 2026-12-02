@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram</title>
+     <link rel="stylesheet" href="/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    
+   <div class="flex flex-row justify-around items-center mt-2">
+    <a href="/api/user/instagram/setting" class="text-[25px] font-bold"><i class="fa-solid fa-arrow-left"></i></a>
+    <h1 class="text-center text-2xl italic font-bold">My Collections</h1>
+    <a href="/api/user/instagram/home"><i class="fa-solid fa-home text-[25px]"></i></a>
+   </div>
+    
+    &nbsp;
+     <hr>
+   <div class="grid grid-cols-3 mt-3 sm:grid-cols-4 md:grid-cols-6">
+         <%for(let myCollection of myCollections){%>
+             <%if(myCollection.usercollection != null){%>
+                  <%if(myCollection.collectionowner._id.toString() === currUser._id.toString()){%>
+                      <img src="<%=myCollection.usercollection.image%>" class="h-50 w-35 object-cover">
+                  <%}%>
+             <%}%>
+         <%}%>
+   </div>
+    
+</body>
+</html>

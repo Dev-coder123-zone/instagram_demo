@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram</title>
+     <link rel="stylesheet" href="/index.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+     <div class="fixed top-0 left-0 h-16 bg-white w-dvw">
+        &nbsp;
+       <div class="flex flex-row justify-around  items-center">
+        <a href="/api/user/instagram/home"><i class="fa-solid fa-arrow-left text-[25px]"></i></a>
+        <a href="/api/user/instagram/reels"> <i class="fa-solid fa-clapperboard text-[20px]"></i></a>
+        <a href="/api/user/instagram/user/notification"> <i class="fa-regular fa-thumbs-up text-[20px]"></i></a>
+       </div>
+     </div>
+     <br><br><br>
+     &nbsp;
+    <div class="mt-5">
+        <%for(let allPost of allPosts){%>
+            <div class="flex flex-row gap-2 ml-5 items-center">
+                
+                <a href="/api/user/instagram/profile/<%=allPost.owner._id%>"><i class="fa-solid fa-user"></i></a>
+                 <a href="/api/user/instagram/profile/<%=allPost.owner._id%>"><%=allPost.owner.username%></a>
+            </div>
+           <div class="flex flex-col justify-center items-center">
+             <img src="<%=allPost.image%>" class="h-80 w-80 sm:w-70 sm:h-70 mt-10">
+           </div>
+         
+         
+           <div class="flex justify-between sm:justify-evenly md:justify-between items-center gap-16 sm:gap-14 mt-2">
+                <div class="flex flex-row items-center gap-5 ml-2">
+                    <form action="/api/user/instagram/comment/randomPost/<%=allPost._id%>/<%=currUser._id%>" method="post">
+                         <input type="text" value="👍" name="userLikeContent" class="hidden">
+                         <button><i class="fa-regular fa-thumbs-up text-[20px]"></i></button>
+                    </form>
+                    <a href="/api/user/instagram/showcomments/<%=allPost._id%>"><i class="fa-regular fa-comment text-[20px]"></i></a>
+                    <a href=""><i class="fa-solid fa-share text-[20px]"></i></a>
+                </div>
+                &nbsp;
+                
+                <div class="mr-2">
+                    <form action="/api/user/instagram/usercollection/<%=allPost._id%>/<%=currUser._id%>" method="post">
+                        <button><i class="fa-regular fa-bookmark text-[20px]"></i></button>
+                    </form></div>
+             </div>
+             &nbsp;
+             <div class="flex justify-start items-center ml-2">
+                <div class="flex flex-row items-center gap-2">
+                     <i class="fa-solid fa-user"></i>
+                     <p><%=allPost.owner.username%></p>
+                </div>
+                <p class="ml-5"><%=allPost.title%></p>
+             </div>
+             &nbsp;
+             <hr>
+             &nbsp;
+        <%}%>
+    </div> 
+    <br> <br> <br>
+     <div class="fixed z-50 bottom-0 left-0">
+         <nav class="flex flex-row justify-evenly h-16 w-dvw bg-white border-gray-800 border-t-2 items-center">
+            <a href="/api/user/instagram/home"><i class="fas fa-home "></i></a>
+            <a href="/api/user/instagram/reels"><i class="fa-solid fa-clapperboard"></i></a>
+            <a href="/api/user/addnewpost"><i class="fa-solid fa-plus text-2xl"></i></a>
+            <a href="/api/user/instagram/search"><i class="fa-solid fa-magnifying-glass"></i></a>
+            <a href="/api/user/instagram/profile/<%=currUser._id%>"><i class="fa-solid fa-user"></i></a>
+         </nav>
+      </div>
+</body>
+</html>

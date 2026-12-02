@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram</title>
+     <link rel="stylesheet" href="/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+         
+   <header class="fixed flex flex-row gap-5 justify-around items-center h-16 w-dvw bg-white">
+       
+        <a href="/api/user/instagram/home"><i class="fa-solid fa-arrow-left"></i></a>
+        <p class="text-2xl font-bold"><i class="fa-regular fa-bell"></i></p>
+        <a href="/api/user/instagram/mycollections"><i class="fa-solid fa-star"></i></a>   
+    
+   </header>
+
+   <br> <br> <br>
+   <div class="flex flex-col justify-center items-center">
+         <%for(let following of followingNotifications){%>
+          <%if(following.from._id.toString() === currUser._id.toString()){%>
+
+            <p class="font-bold ">following request sent</p>
+          <div class="flex flex-row items-center gap-2">
+             <div class="flex items-center gap-2">
+               <i class="fa-solid fa-user"></i>
+               <p><%=following.from.username%> </p>
+             </div>
+            <p class="bg-blue-400 text-white h-8 w-20 text-center font-bold rounded-md pt-1"><%=following.whatRequest%></p>
+              <div class="flex items-center gap-2">
+               <i class="fa-solid fa-user"></i>
+               <p><%=following.to.username%> </p>
+             </div>
+          </div>
+          &nbsp;
+            <%}%>
+        <%}%>
+      </div>
+        
+      <main class="flex flex-col items-center  gap-5 mt-3">
+        <p class="underline font-bold">Post comments</p>
+         
+         <%for(let commentData of commentDatas){%>
+              
+              <%if(commentData.post != null && commentData.post.owner.toString() === currUser._id.toString() ){%>
+                 <div class="h-30 w-50 overflow-auto">
+                   <div class="flex flex-row items-center gap-2">
+                     <i class="fa-solid fa-user"></i>
+                    <p><%=commentData.commentowner.username%></p>
+                  </div>
+                   <div class="flex flex-row items-center  gap-3 mt-2">
+                    <a href="/api/user/insta/comment"><img src="<%=commentData.post.image%>" class="h-10 w-10 rounded-full object-cover"></a>
+                    <p><%=commentData.usercomment%></p>
+                   </div>
+                   <div class="flex flex-row items-center justify-end">
+                     <a href=""><i class="fa-regular fa-thumbs-up"></i></a>
+                   </div>
+                 </div>
+               <%}%>
+         <%}%>
+        
+   
+      </main>
+      
+   &nbsp;
+</body>
+</html>

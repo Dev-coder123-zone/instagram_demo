@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram</title>
+      <link rel="stylesheet" href="/index.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+   <a href="/api/user/instagram/home"><i class="fa-solid fa-home text-[20px]"></i></a>
+
+    <div class="flex justify-center gap-30 items-center mt-4">
+             <div class="flex justify-center items-center gap-2">
+                <a href=""><i class="fa-solid fa-user"></i></a>
+                <a href=""><p><%=userData.username%></p></a>
+             </div>
+              <div>
+                <%if(statusData.statusOwner._id.toString() === currUser._id.toString()){%>
+                   <form action="/api/user/instagram/user/status/<%=statusData._id%>?_method=delete" method="post">
+                       <button><i class="fa-solid fa-trash text-[15px]"></i></button>
+                   </form>   
+                <%}%>
+            
+              </div>
+         </div>
+      <div class="flex flex-col justify- items-center mt-1">
+         <img src="<%=statusData.status%>" class="h-[420px] sm:h-[420px] w-[260px] sm:w-[300px] rounded-md object-cover">
+      </div>
+
+      <div class="flex flex-row justify-center items-center gap-30 w-dvw ">
+              <div>
+                <form action="/api/user/status/comment/status/<%=statusData._id%>/<%=userData._id%>/<%=currUser._id%>" method="post">
+                       <input type="text" value="👎" name="userstatuscomment" class="hidden">
+                       <button><i class="fa-regular fa-thumbs-down text-4xl "></i></button>
+                </form>
+              </div>
+
+              <div>
+               <form action="/api/user/status/comment/status/<%=statusData._id%>/<%=userData._id%>/<%=currUser._id%>" method="post">
+                       <input type="text" value="👍" name="userstatuscomment" class="hidden">
+                       <button><i class="fa-regular fa-thumbs-up text-4xl"></i></button>
+             </form>
+              </div>
+      </div>
+      &nbsp;
+       
+      <div class="fixed z-50 bottom-0 ">
+        
+        
+         
+            
+            <form action="/api/user/status/comment/status/<%=statusData._id%>/<%=userData._id%>/<%=currUser._id%>"  method="post">
+                <div class="flex  items-center h-14 gap-2 w-dvw bg-white justify-center">
+                   <a href="/api/user/instagram/home"><i class="fa-solid fa-home text-2xl"></i></a>
+                   <textarea required name="userstatuscomment" placeholder="Leave comments" class="placeholder:text-center h-10 w-40 border-2 rounded-md"></textarea>
+                  
+                   <button class="bg-black h-10 w-10 border-2 rounded-md text-white font-bold"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </form>
+       
+            
+        
+      
+      </div>
+</body>
+</html>

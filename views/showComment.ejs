@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram</title>
+      <link rel="stylesheet" href="/index.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+      <div class="fixed top-0 h-12 w-dvw bg-white flex flex-row justify-around  items-center gap-20">
+        <a href="/api/user/instagram/home"><i class="fa-solid fa-arrow-left text-[20px]"></i></a>
+        
+        <a href="/api/user/instagram/setting"><i class="fa-solid fa-cog text-[20px]"></i></a>
+      </div>
+      <br> <br>
+     <div class="flex flex-col justify-center items-center mt-5">
+
+        <img src="<%=allPosts.image%>" class=" h-70 w-60 sm:w-70 rounded-md object-cover"> &nbsp;
+        <p><span class="font-bold"><i class="fa-regular fa-user border-2 h-6 w-6 rounded-full pl-[3px] pt-[1px]"></i>&nbsp;<%=allPosts.owner.username%> &nbsp;</span><%=allPosts.title%></p>
+          <br> 
+          
+       <div class="flex flex-col items-center justify-center gap-5">
+         <%for(let commentData of allComments){%>
+            <%if(commentData.post._id.toString() === allPosts._id.toString()){%>
+                      <p><i class="fa-regular fa-user border-2 h-6 w-6 rounded-full pl-[3px] pt-[1px]"></i>&nbsp;<span class="font-bold"><%=commentData.commentowner.username%></span>&nbsp;<%=commentData.usercomment%></p> &nbsp;
+            <%}%>
+            
+          <%}%>
+       </div>
+     
+
+     </div>
+       <br> <br>
+           <div class="fixed z-50  bottom-0 bg-white w-dvw ">
+           
+               <div class="flex justify-center h-12 ">
+                    <form action="/api/user/insta/comment/<%=id%>" method="post">
+                <div class="flex items-center gap-1 ">
+                   <a href="/api/user/instagram/home"><i class="fa-solid fa-home text-2xl"></i></a>
+                  <textarea required name="usercomment" placeholder="Leave comments" class="placeholder:text-center h-10 w-40 border-2 rounded-md"></textarea>
+                  <button class="bg-black h-10 w-10 border-2 rounded-md text-white font-bold"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+              </form>
+               </div>
+           
+    
+       </div>
+    
+</body>
+</html>

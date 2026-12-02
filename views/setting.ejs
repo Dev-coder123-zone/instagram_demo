@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram</title>
+       <link rel="stylesheet" href="/index.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+   
+     <br>
+   <div class="flex flex-row justify-center gap-16 items-center">
+     <a href="/api/user/instagram/profile/<%=currUser._id%>"><i class="fa-solid fa-arrow-left text-[25px]"></i></a>
+     <p class="text-[20px] font-bold text-center ">Settings and More</p> <br>
+   </div>
+   <br>
+     <%if(success && success.length > 0){%>
+          <p class="pt-1 h-10 w-50 border-2 bg-green-500 text-white font-bold text-center rounded-md"><%=success%></p>
+    <%}%>
+    <div class="flex flex-col ml-5 gap-5">
+        <div class="flex flex-row gap-2 items-center">
+            <a href="/api/user/instagram/home"><i class="fa-solid fa-home text-[25px]"></i></a>
+            <a href="/api/user/instagram/home" class="font-bold text-[16px] w-14">home</a>
+        </div> 
+         <div class="flex gap-2 flex-row items-center">
+             <a href="/api/user/instagram/profile/<%=currUser._id%>"><i class="fa-solid fa-user text-[25px]"></i></a>
+             <a href="/api/user/instagram/profile/<%=currUser._id%>" class="font-bold text-[16px] w-14">profile</a>
+         </div>
+         <div class="flex flex-row gap-2 items-center">
+            <a href="/api/user/instagram/mycollections"><i class="fa-solid fa-folder text-[25px]"></i></a>
+            <a href="/api/user/instagram/mycollections" class="font-bold text-[16px] w-17">collections</a>
+         </div>
+        <div class="flex flex-row gap-2 items-center">
+            <i class="fa-solid fa-star text-[25px]"></i>
+            <a href="#" class="font-bold text-[16px] w-17">feedback</a>
+        </div>
+        <div class="flex flex-row gap-2 items-center">
+            <i class="fa-solid fa-address-card text-[25px]"></i>
+            <a href="#" class="font-bold w-14">about</a>
+        </div>
+        <div class="flex flex-row gap-2 items-center">
+            <a href="/api/user/instagram/mycollections"><i class="fa-regular fa-bookmark text-[25px]"></i></a>
+            <a href="/api/user/instagram/mycollections" class="font-bold  w-14 ">saved</a>
+        </div>
+        <form action="/api/user/instagram/networkissue/connectionproblem/<%=currUser._id%>" method="get">
+            <div class="flex flex-row gap-2 items-center">
+                <button><i class="fa-solid fa-signal text-[25px]"></i></button>
+                <button class="font-bold w-30  ">network issue</button>
+            </div>
+        </form>
+    </div> &nbsp;
+    <hr>
+    &nbsp;
+   <div class="flex flex-col ml-5 mt-2 gap-3 ">
+    <a href="/api/user/login" class="font-bold text-[16px] w-14">Login</a>
+    <a href="/api/user/login" class="font-bold text-blue-400 text-[16px]">Login another  account!</a>
+    <a href="/api/user/instagram/logout" class="font-bold text-[16px] text-red-500 w-14">Logout</a>
+   
+   </div>
+
+    
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram</title>
+      <link rel="stylesheet" href="/index.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+   <div class="mt-2 flex flex-row justify-center gap-10 items-center">
+    <a href="/api/user/instagram/home"><i class="fa-solid fa-home text-2xl"></i></a>
+     <h1 class="text-2xl  font-bold ">Status</h1>
+   </div>
+        &nbsp; &nbsp; <br><br><br>
+    <form action="/api/user/status/uploadstatus" method="post">
+           <div class="flex flex-col  items-center gap-3">
+             <input class="placeholder:pl-2 font-bold transition-all border-2 h-10 w-50 rounded-md hover:w-52 sm:hover:w-67 sm:w-65" required type="text" name="status" placeholder="Status">
+        
+             <button class="transition-all bg-black text-white font-bold h-10 w-50 hover:w-52 sm:hover:w-67 rounded-md sm:w-65">Upload</button>
+           </div>
+       </form>
+    
+</body>
+</html>

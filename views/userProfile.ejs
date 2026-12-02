@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Profile</title>
+      <link rel="stylesheet" href="/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <header class="flex flex-row justify-evenly mt-2 gap-20 items-center">
+        <a href="/api/user/instagram/home"><i class="fa-solid fa-home text-[25px]"></i></a>
+        <a href="#"><p class="font-bold"><%=user.username%></p></a>
+        <a href="/api/user/instagram/setting"><i class="fa fa-cog text-[25px]"></i></a>
+    </header>
+    <div class="flex flex-row justify-center items-center gap-10 mt-10">
+        <div class="flex flex-row items-center gap-3">
+            <i class="fa-solid fa-user"></i>
+            <p class="font-bold"><%=user.username%></p>
+        </div>
+        <div class="flex flex-row gap-3">
+            <div>
+                <p>posts</p>
+                <p><%=userPosts.length%></p>
+               
+            </div>
+            <div>
+                <p>followers</p>
+                <p>0</p>
+            </div>
+            <div>
+                <p>following</p>
+                <p>0</p>
+            </div>
+        </div>
+    </div>
+    &nbsp;
+<hr>
+    <div class="flex flex-row justify-center items-center">
+        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6">
+       <%for(let post of posts){%>
+           <%if(post.owner._id.toString() === user._id.toString()){%>
+               <img src="<%=post.image%>" class="h-30 w-30 rounded-md mt-2">
+            <%}%>
+        <%}%>
+    </div>
+    </div>
+    
+</body>
+</html>

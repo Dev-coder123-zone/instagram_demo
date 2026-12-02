@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram</title>
+     <link rel="stylesheet" href="/index.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    
+   <div>
+      <div>
+        <div class="flex flex-row justify-evenly items-center mt-3">
+          <a href="/api/user/addnewpost"><i class="fa-regular fa-plus text-[20px]"></i></a>
+          <a href="/api/user/instagram/home"><i class="font-bold font-mono text-[20px]">Instagram</i></a>
+          <a href="/api/user/instagram/user/notification"><i class="fa-regular fa-bell text-[20px]"></i></a>
+        </div>
+      </div>
+    <div class="flex justify-end ">
+      <%if(success && success.length > 0){%>
+          <div class="flex justify-between items-center "><p class="border-2 h-8 w-44 rounded-md text-center bg-green-400 text-white font-bold"> <i class="fa-solid fa-user"></i>&nbsp;<%=success%></p></div>
+
+        <%}%>
+    </div>
+        
+
+      &nbsp;
+      <div class="flex flex-row items-center gap-4">
+        <a href="/api/user/status" class="pl-3"><i class="fa-solid fa-circle-plus text-[30px]"></i></a>
+        <div class="flex flex-row overflow-x-auto whitespace-nowrap px-3 py-3">
+          <%for(let status of userStatus){%>
+               <div class="ml-1 sm:ml-2 shrink-0 ">
+               
+                                  <a href="/api/user/instagram/show/status/<%=status._id%>/<%=status.statusOwner._id%>"><img src="<%=status.status%>" class="h-14 w-14 border-4 border-red-500  rounded-full sm:h-20 sm:w-20 object-cover"></a> 
+
+                
+               </div>
+            <%}%>
+        </div>
+      </div>
+      <div>
+        <%for(let userPost of userPosts){%>
+           <div class="mt-5">
+            <hr>
+            <div class="flex justify-between items-center  bg-white mt-2">
+             <div class="flex flex-row gap-2 ml-2 items-center">
+               <i class="fa-regular fa-user border-2 h-6 w-6 rounded-full pl-[3px] pt-[1px]"></i>
+               <a href="/api/user/instagram/profile/<%=userPost.owner._id%>"><%=userPost.owner.username%></a>
+             </div>
+              <div class="flex flex-row mr-2 items-center gap-4">
+               <%if(userPost.owner._id.toString() != currUser._id.toString()){%>
+
+                  <div>
+                      <form action="/api/user/instagram/following/request/<%=userPost.owner._id%>/<%=currUser._id%>" method="post">
+                           <input type="text" value="following" name="following" class="hidden">
+                           <button class="bg-black h-8 w-17 rounded-md text-white hover:cursor-pointer">follow</button>
+                      </form>
+                </div>
+                  
+                <%}%>
+                <%if(userPost.owner._id.toString() === currUser._id.toString()){%>
+                   <form action="/api/user/deletepost/<%=userPost._id%>?_method=delete" method="post">
+                    <button><i class="fa-solid fa-trash text-[20px]"></i></button>
+                   </form>
+                  <%}%>
+              </div>
+            </div>
+
+
+            <div class="flex justify-center items-center mt-4">
+              <img src="<%=userPost.image%>" class="h-100 w-100 rounded-md">
+            </div>
+
+
+            <div class="flex justify-between mt-3">
+             <div class="flex flex-row gap-4 ml-2">
+               <form action="/api/user/instagram/comment/randomPost/<%=userPost._id%>/<%=currUser._id%>" method="post">
+                         <input type="text" value="👍" name="userLikeContent" class="hidden">
+                         <button><i class="fa-regular fa-thumbs-up text-[20px]"></i></button>
+               </form>
+              <a href="/api/user/instagram/showcomments/<%=userPost._id%>"><i class="fa-regular fa-comment text-[20px]"></i></a>
+              <a href=""><i class="fa-solid fa-share text-[20px]"></i></a>
+             </div>
+             <form action="/api/user/instagram/usercollection/<%=userPost._id%>/<%=currUser._id%>" method="post">
+               <input type="text" value="<%=userPost._id%>" name="usersavecollection" class="hidden">
+               <button><i class="fa-regular fa-bookmark mr-2 text-[20px]"></i></button>
+             </form>
+
+            </div>
+              &nbsp;
+            <div class="mt-2 ml-2 flex flex-row items-center">
+              <i class="fa-regular fa-user border-2 h-6 w-6 rounded-full pl-[3px] pt-[1px]"></i>&nbsp;
+              <p class="flex gap-3 "><span class="font-bold"><%=userPost.owner.username%></span><%=userPost.title%></p>
+            </div>
+            
+           </div> 
+             
+          <%}%>
+      </div>
+     
+      
+   </div> <br> <br> <br> <br> <br>
+       <div class="fixed z-50 bottom-0 left-0">
+         <nav class="flex flex-row justify-evenly h-16 w-dvw bg-white border-gray-800 border-t-2 items-center">
+            <a href="/api/user/instagram/home"><i class="fas fa-home "></i></a>
+            <a href="/api/user/instagram/reels"><i class="fa-solid fa-clapperboard"></i></a>
+            <a href="/api/user/addnewpost"><i class="fa-solid fa-plus text-2xl"></i></a>
+            <a href="/api/user/instagram/search"><i class="fa-solid fa-magnifying-glass"></i></a>
+            <a href="/api/user/instagram/profile/<%=currUser._id.toString()%>"><i class="fa-solid fa-user"></i></a>
+         </nav>
+      </div>
+
+  
+</body>
+</html>
