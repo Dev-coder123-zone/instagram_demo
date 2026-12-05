@@ -11,6 +11,11 @@ const userPost = new mongoose.Schema({
         trim:true,
         
     },
+    filename:{
+        type:String,
+        required:true,
+        trim:true
+    },
     owner:{
           type:mongoose.Schema.Types.ObjectId,
           ref:"User"

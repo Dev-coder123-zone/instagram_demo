@@ -16,7 +16,13 @@
         
         <a href="/api/user/instagram/profile/<%=postData.owner._id%>" class="flex items-center gap-4"><i class="fa-solid fa-user"></i><p><%=postData.owner.username%></p></a>
         <div class="flex flex-col justify-center items-center mt-16">
-           <img src="<%=postData.image%>" class="h-100 w-70 object-cover">
+           <%if(postData.image.endsWith(".jpeg") || postData.image.endsWith(".jpg") || postData.image.endsWith(".png") || postData.image.endsWith(".gif")){%>
+               <img src="<%=postData.image%>" alt="" class="h-100 w-70 object-cover">
+            <%}else if(postData.image.endsWith(".mp4") || postData.image.endsWith(".3gp") || postData.image.endsWith(".mov")){%>
+                   <video autoplay loop class="h-[420px] sm:h-[420px] w-[260px] sm:w-[300px]">
+                      <source src="<%=postData.image%>" >
+                   </video>
+            <%}%>
         </div>
            
         <div class="flex flex-row items-center justify-center gap-20 mt-2">

@@ -16,7 +16,14 @@
       <br> <br>
      <div class="flex flex-col justify-center items-center mt-5">
 
-        <img src="<%=allPosts.image%>" class=" h-70 w-60 sm:w-70 rounded-md object-cover"> &nbsp;
+        <%if(allPosts.image.endsWith(".jpg") || allPosts.image.endsWith(".png") || allPosts.image.endsWith(".gif") || allPosts.image.endsWith(".jpeg") || allPosts.image.endsWith(".img")){%>
+            <img src="<%=allPosts.image%>" class=" h-70 w-60 sm:w-70 rounded-md object-cover">
+          <%}else if(allPosts.image.endsWith(".mp4")){%>
+              <video autoplay loop class="h-[420px] sm:h-[420px] w-[260px] sm:w-[300px]">
+                <source src="<%=allPosts.image%>">
+              </video>
+          <%}%>
+         &nbsp;
         <p><span class="font-bold"><i class="fa-regular fa-user border-2 h-6 w-6 rounded-full pl-[3px] pt-[1px]"></i>&nbsp;<%=allPosts.owner.username%> &nbsp;</span><%=allPosts.title%></p>
           <br> 
           

@@ -26,7 +26,13 @@
                  <a href="/api/user/instagram/profile/<%=allPost.owner._id%>"><%=allPost.owner.username%></a>
             </div>
            <div class="flex flex-col justify-center items-center">
-             <img src="<%=allPost.image%>" class="h-80 w-80 sm:w-70 sm:h-70 mt-10">
+             <%if(allPost.image.endsWith(".mp4") || allPost.image.endsWith(".3gp") || allPost.image.endsWith(".mov")){%>
+                <video autoplay loop class="autoplay h-[300px] w-[280px] md:w-[300px] mt-10">
+                    <source src="<%=allPost.image%>" type="video/mp4">
+                </video>
+             <%}else if(allPost.image.endsWith(".img") || allPost.image.endsWith(".png") || allPost.image.endsWith(".jpg") || allPost.image.endsWith(".jpeg") || allPost.image.endsWith(".gif")){%>
+                <img src="<%=allPost.image%>" class="h-[300px] w-[280px] md:w-[300px] sm:[290px] sm:h-[300px] mt-10">
+             <%}%>
            </div>
          
          
@@ -69,5 +75,7 @@
             <a href="/api/user/instagram/profile/<%=currUser._id%>"><i class="fa-solid fa-user"></i></a>
          </nav>
       </div>
+
+      <script src="/videoOb.js"></script>
 </body>
 </html>

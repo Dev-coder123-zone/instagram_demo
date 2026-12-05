@@ -1,4 +1,8 @@
 {
+  
+    "engines":{
+      "node":"26.11.1"
+    },
   "name": "instaapp",
   "version": "1.0.0",
   "description": "",
@@ -15,6 +19,7 @@
   "dependencies": {
     "cloudinary": "^2.11.0",
     "connect-flash": "^0.1.1",
+    "connect-mongo": "^6.0.0",
     "cookie-parser": "^1.4.7",
     "dotenv": "^18.0.9",
     "ejs": "^7.0.2",
@@ -23,6 +28,7 @@
     "method-override": "^3.0.0",
     "mongoose": "^9.11.4",
     "multer": "^2.5.0",
+    "multer-storage-cloudinary": "^4.0.0",
     "nodemon": "^3.1.14",
     "passport": "^0.7.0",
     "passport-local": "^1.0.0",

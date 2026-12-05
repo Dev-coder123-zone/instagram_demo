@@ -30,7 +30,7 @@
             </div>
             <div>
                 <p>following</p>
-                <p>0</p>
+                  <p><%=followingData.length%></p>
             </div>
         </div>
     </div>
@@ -40,11 +40,25 @@
         <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6">
        <%for(let post of posts){%>
            <%if(post.owner._id.toString() === user._id.toString()){%>
-               <img src="<%=post.image%>" class="h-30 w-30 rounded-md mt-2">
+               <%if(post.image.endsWith(".jpg") || post.image.endsWith(".png") || post.image.endsWith(".gif")){%>
+                    <a href="/api/user/instagram/post/<%=post._id%>">
+                         <img src="<%=post.image%>" alt="Post Image" class="h-30 w-30 rounded-md mt-2">
+                    </a>
+            
+                <%}else if(post.image.endsWith(".mp4")  || post.image.endsWith(".3gp")){%>
+                  <a href="/api/user/instagram/post/<%=post._id%>">
+
+                     <video loop muted  class="autoplay h-30 w-30 rounded-md mt-2">
+                       <source src="<%=post.image%>" type="video/mp4">
+                     </video>
+
+                  </a>
+               <%}%>
             <%}%>
         <%}%>
     </div>
     </div>
     
+    <script src="/videoOb.js"></script>
 </body>
 </html>

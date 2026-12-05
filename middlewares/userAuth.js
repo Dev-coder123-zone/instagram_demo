@@ -5,6 +5,8 @@ const isLoggedIn=(req,res,next)=>{
     
     res.locals.currUser = req.user;
     res.locals.success = req.flash("success");
+    res.locals.threadMsg = req.flash("threadMsg")
+    res.locals.postUpload = req.flash("postUpload")
 
     
     next();

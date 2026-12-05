@@ -16,8 +16,38 @@
         <a href="/api/user/instagram/mycollections"><i class="fa-solid fa-star"></i></a>   
     
    </header>
+   <br><br> <br> <br>
+    <div class="flex items-center justify-center">
+        <%if(threadMsg && threadMsg.length > 0){%>
+         
+           <div class="bg-green-500 font-bold font-mono h-10 w-auto rounded-md text-white text-center pt-2">
+              <p><%=threadMsg%></p>
+           </div>
 
-   <br> <br> <br>
+        <%}%>
+    </div>
+   <br>
+   <div class="flex flex-col items-center justify-center">
+     
+    <%if(Math.floor(Math.random()*10) === 3 || Math.floor(Math.random()*10) === 6 || Math.floor(Math.random()*10) === 9){%>
+      <p class="font-bold underline">Thread from instagram</p>    
+      <div class="flex flex-row gap-5">
+           
+              <div class="flex items-center gap-3">
+                 <i class="fa-solid fa-user"></i>
+                 <p class="font-bold">Threads</p>
+              </div>
+              <div>
+                   <form action="/api/user/instagram/threads/allow/<%=currUser._id%>" method="post">
+                    <input type="text" value="threadenable" name="threadenable" class="hidden">
+                    <button class="h-[25px] w-[60px] rounded-md bg-blue-400 text-white font-bold">allow</button>
+                   </form>
+              </div>
+          </div>
+   <%}%>
+   </div>
+
+   <br> 
    <div class="flex flex-col justify-center items-center">
          <%for(let following of followingNotifications){%>
           <%if(following.from._id.toString() === currUser._id.toString()){%>
@@ -51,11 +81,22 @@
                     <p><%=commentData.commentowner.username%></p>
                   </div>
                    <div class="flex flex-row items-center  gap-3 mt-2">
-                    <a href="/api/user/insta/comment"><img src="<%=commentData.post.image%>" class="h-10 w-10 rounded-full object-cover"></a>
+                      <%if(commentData.post.image.endsWith(".mp4") || commentData.post.image.endsWith(".3gp") || commentData.post.image.endsWith(".mov")){%>
+                          <a href="/api/user/instagram/post/<%=commentData.post._id%>">
+                            <video loop muted class="h-10 w-10 rounded-full object-cover">
+                              <source src="<%=commentData.post.image%>" type="video/mp4">
+                            </video>
+                          </a>
+                      <%}else if(commentData.post.image.endsWith(".jpeg") || commentData.post.image.endsWith(".png") || commentData.post.image.endsWith(".gif") || commentData.post.image.endsWith(".img") || commentData.post.image.endsWith(".jpg")){%>
+                          <a href="/api/user/instagram/post/<%=commentData.post._id%>"><img src="<%=commentData.post.image%>" class="h-10 w-10 rounded-full object-cover"></a>
+                      <%}%>
                     <p><%=commentData.usercomment%></p>
                    </div>
                    <div class="flex flex-row items-center justify-end">
-                     <a href=""><i class="fa-regular fa-thumbs-up"></i></a>
+                     <form action="/api/user/instagram/notification/comment/randomPost/<%=commentData.post._id%>/<%=currUser._id.toString()%>" method="post">
+                      <input type="text" value="👍" name="userLikeContent" class="hidden">
+                       <button><i class="fa-regular fa-thumbs-up"></i></button>  
+                    </form>
                    </div>
                  </div>
                <%}%>
@@ -65,5 +106,6 @@
       </main>
       
    &nbsp;
+   <script src="/videoOb.js"></script>
 </body>
 </html>

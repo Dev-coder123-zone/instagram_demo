@@ -11,6 +11,21 @@ const {StatusComment} = require("../models/userStatusComment");
 const {Collection} = require("../models/userCollections")
 const {isLoggedIn} = require("../middlewares/userAuth");
 const {Follow} = require("../models/followingModel");
+const multer = require("multer");
+const {storage} = require("../cloudConfig");
+
+const upload = multer({
+    storage,
+    limits:{fileSize:20*1024*1024},// 20mb
+    fileFilter:function(req,file,cb){
+        if(file.mimetype === "image/jpeg" || file.mimetype === "image/png" || file.mimetype === "image/jpg" || file.mimetype === "image/gif" || file.mimetype === "video/mp4" || file.mimetype === "video/3gp" || file.mimetype === "video/mov"){
+            cb(null,true);
+    }else{
+        cb(new Error("Only jpeg,png,jpg,gif,mp4 and 3gp files are allowed !"))
+    }
+    }
+});
+
 
 const { 
     home,
@@ -34,7 +49,10 @@ const {
     statusDetails,
     destroyStatus,
     statusCommentByUser,
-    randomPostReview
+    randomPostReview,
+    threadFunction,
+    commentNotification,
+    networkIssueFunction
     
     
 } = require("../controllers/userControllers");
@@ -66,11 +84,11 @@ router.get("/api/user/addnewpost",isLoggedIn,addNewPost);
 
 
 // add new post (post route)
-router.post("/api/user/instagram/uploadpost",addNewPostPostRoute);
+router.post("/api/user/instagram/uploadpost",isLoggedIn,upload.single("image"),addNewPostPostRoute);
 
 
-
-router.delete("/api/user/deletepost/:id",deletePostRoute);
+// delete post route
+router.delete("/api/user/deletepost/:id",isLoggedIn,deletePostRoute);
 
 
 router.post("/api/user/insta/comment/:id",isLoggedIn,postComment);
@@ -88,7 +106,7 @@ router.get("/api/user/instagram/search",isLoggedIn,randomPostUploadByRandomUser)
 
 router.get("/api/user/instagram/searchquery",isLoggedIn,findUserByInstaId);
 
-router.get("/api/user/logout",logoutFunction);
+router.get("/api/user/instagram/logout",logoutFunction);
 
 
 router.get("/api/user/instagram/user/notification",isLoggedIn,notificationFunction);
@@ -103,7 +121,7 @@ router.get("/api/user/instagram/profile/:id",isLoggedIn,userProfileFunction);
 router.get("/api/user/status",isLoggedIn,statusFunction);
 
 
-router.post("/api/user/status/uploadstatus",isLoggedIn,uploadStatusByUser);
+router.post("/api/user/status/uploadstatus",isLoggedIn,upload.single("status"),uploadStatusByUser);
 
 
 router.get("/api/user/instagram/show/status/:statusId/:userId",isLoggedIn,statusDetails);
@@ -122,55 +140,29 @@ router.post("/api/user/instagram/comment/randomPost/:postLikeId/:currUserId",isL
 
 
 
-router.post("/api/user/instagram/notification/comment/randomPost/:postLikeId/:currUserId",isLoggedIn,async (req,res,next)=>{
-       try{
-         const {postLikeId,currUserId} = req.params;
-         const {userLikeContent} = req.body;
-         const currPost = await Post.findById(postLikeId);
-         
-         const userComments = new Comment({
-            usercomment:userLikeContent,
-            commentowner:currUserId,
-         });
-         
-         userComments.post=currPost;
-         
-         await userComments.save();
-       
-         res.status(201).redirect("/api/user/instagram/user/notification");
-       }catch(err){
-          next(err); 
-       }
-});
+router.post("/api/user/instagram/notification/comment/randomPost/:postLikeId/:currUserId",isLoggedIn,commentNotification);
 
 
 router.get("/api/user/instagram/setting",isLoggedIn,(req,res)=>{
-     res.render("setting.ejs");
+    try{
+         res.render("setting.ejs");
+    }catch(err){
+        next(err);
+    }
 });
 
 
 
-router.get("/api/user/instagram/networkissue/connectionproblem/:id",(req,res)=>{
-         req.flash("success","send your problem!")
-         res.status(200).redirect("/api/user/instagram/setting");
-});
+router.get("/api/user/instagram/networkissue/connectionproblem/:id",isLoggedIn,networkIssueFunction);
 
 
-router.get("/api/user/instagram/logout",(req,res,next)=>{
-     req.logout((err)=>{
-        if(err){
-            next(err)
-        }
-        res.status(200).redirect("/api/user/login")
-     })
-});
 
 
 router.get("/api/user/instagram/post/:id",isLoggedIn,async (req,res,next)=>{
      try{
         const {id} = req.params;
         const postData = await Post.findById(id).populate("owner");
-        
+    
         res.render("showOtherStatus.ejs",{postData});
      }catch(err){
         next(err);
@@ -260,13 +252,15 @@ router.post("/api/user/instagram/following/request/:to/:from",isLoggedIn,async (
         });
 
         await isFollowingRequest.save();
-        
         res.status(200).redirect("/api/user/instagram/home")
        
     }catch(err){
         next(err);
     }
 });
+
+
+router.post("/api/user/instagram/threads/allow/:id",isLoggedIn,threadFunction);
 
 module.exports={
     router

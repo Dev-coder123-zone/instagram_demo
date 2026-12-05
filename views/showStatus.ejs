@@ -25,7 +25,13 @@
               </div>
          </div>
       <div class="flex flex-col justify- items-center mt-1">
-         <img src="<%=statusData.status%>" class="h-[420px] sm:h-[420px] w-[260px] sm:w-[300px] rounded-md object-cover">
+          <%if(statusData.status.endsWith(".jpeg") || statusData.status.endsWith(".jpg") || statusData.status.endsWith(".png") || statusData.status.endsWith(".gif") || statusData.status.endsWith(".img")){%>
+               <img src="<%=statusData.status%>" class="h-[420px] sm:h-[420px] w-[260px] sm:w-[300px] rounded-md object-cover">
+            <%}else if(statusData.status.endsWith(".mp4")){%>
+                  <video autoplay loop  class="h-[420px] sm:h-[420px] w-[260px] sm:w-[300px]">
+                     <source src="<%=statusData.status%>">
+                  </video>
+             <%}%>
       </div>
 
       <div class="flex flex-row justify-center items-center gap-30 w-dvw ">

@@ -26,7 +26,13 @@
 
                 <div class="flex flex-col items-center justify-center ">
                     <a href="/api/user/instagram/post/<%=post._id%>">
+                     <%if(post.image.endsWith(".jpg") || post.image.endsWith(".png") || post.image.endsWith(".gif") || post.image.endsWith(".img") || post.image.endsWith(".jpeg")){%>
                         <img src="<%=post.image%>" alt="Post Image" class="w-30 h-30 object-cover rounded-md sm:h-50 sm:w-50 md:h-60 md:w-60">
+                    <%}else if(post.image.endsWith(".mp4")  || post.image.endsWith(".3gp") || post.image.endsWith(".mov")){%>
+                        <video autoplay loop muted  class="autoplay h-30 w-30 rounded-md sm:h-50 sm:w-50 md:h-60 md:w-60">
+                            <source src="<%=post.image%>" type="video/mp4">
+                        </video>
+                    <%}%>
                     </a>
                 
                 </div>

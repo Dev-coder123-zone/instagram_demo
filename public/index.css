@@ -274,11 +274,17 @@
   .h-70 {
     height: calc(var(--spacing) * 70);
   }
-  .h-80 {
-    height: calc(var(--spacing) * 80);
-  }
   .h-100 {
     height: calc(var(--spacing) * 100);
+  }
+  .h-\[25px\] {
+    height: 25px;
+  }
+  .h-\[300px\] {
+    height: 300px;
+  }
+  .h-\[350px\] {
+    height: 350px;
   }
   .h-\[420px\] {
     height: 420px;
@@ -322,14 +328,26 @@
   .w-70 {
     width: calc(var(--spacing) * 70);
   }
-  .w-80 {
-    width: calc(var(--spacing) * 80);
-  }
   .w-100 {
     width: calc(var(--spacing) * 100);
   }
+  .w-\[60px\] {
+    width: 60px;
+  }
+  .w-\[200px\] {
+    width: 200px;
+  }
   .w-\[260px\] {
     width: 260px;
+  }
+  .w-\[280px\] {
+    width: 280px;
+  }
+  .w-\[290px\] {
+    width: 290px;
+  }
+  .w-auto {
+    width: auto;
   }
   .w-dvw {
     width: 100dvw;
@@ -396,6 +414,9 @@
   }
   .gap-30 {
     gap: calc(var(--spacing) * 30);
+  }
+  .overflow-auto {
+    overflow: auto;
   }
   .overflow-x-auto {
     overflow-x: auto;
@@ -471,6 +492,9 @@
   }
   .pt-1 {
     padding-top: var(--spacing);
+  }
+  .pt-2 {
+    padding-top: calc(var(--spacing) * 2);
   }
   .pt-\[1px\] {
     padding-top: 1px;
@@ -589,8 +613,8 @@
     .sm\:h-50 {
       height: calc(var(--spacing) * 50);
     }
-    .sm\:h-70 {
-      height: calc(var(--spacing) * 70);
+    .sm\:h-\[300px\] {
+      height: 300px;
     }
     .sm\:h-\[420px\] {
       height: 420px;
@@ -634,6 +658,9 @@
     }
     .md\:w-60 {
       width: calc(var(--spacing) * 60);
+    }
+    .md\:w-\[300px\] {
+      width: 300px;
     }
     .md\:grid-cols-6 {
       grid-template-columns: repeat(6, minmax(0, 1fr));

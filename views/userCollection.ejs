@@ -21,7 +21,15 @@
          <%for(let myCollection of myCollections){%>
              <%if(myCollection.usercollection != null){%>
                   <%if(myCollection.collectionowner._id.toString() === currUser._id.toString()){%>
-                      <img src="<%=myCollection.usercollection.image%>" class="h-50 w-35 object-cover">
+                     <%if(myCollection.usercollection.image.endsWith(".jpg") || myCollection.usercollection.image.endsWith(".png") || myCollection.usercollection.image.endsWith(".gif") || myCollection.usercollection.image.endsWith(".img") || myCollection.usercollection.image.endsWith(".jpeg")){%>
+                        <a href="/api/user/instagram/post/<%=myCollection.usercollection._id%>"> <img src="<%=myCollection.usercollection.image%>" class="h-50 w-35 object-cover"></a>
+                     <%}else if(myCollection.usercollection.image.endsWith(".mp4") || myCollection.usercollection.image.endsWith(".3gp") || myCollection.usercollection.image.endsWith(".mov")){%>
+                        <a href="/api/user/instagram/post/<%=myCollection.usercollection._id%>">
+                            <video autoplay loop muted class="h-50 w-35 object-cover">
+                                <source src="<%=myCollection.usercollection.image%>" type="video/mp4">
+                            </video>
+                        </a>
+                     <%}%>
                   <%}%>
              <%}%>
          <%}%>

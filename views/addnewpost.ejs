@@ -12,12 +12,12 @@
    <div class="flex flex-col items-center mt-2">
     <h1 class="font-bold text-2xl font-mono">Instagram</h1>
      <div class="mt-20">
-        <form action="/api/user/instagram/uploadpost" method="post">
+        <form action="/api/user/instagram/uploadpost" method="post" enctype="multipart/form-data">
            <div class="flex flex-col  items-center gap-3">
-             <input class="transition-all border-2 h-10 w-50 rounded-md hover:w-52 sm:hover:w-67 sm:w-65" required type="text" name="image" placeholder="Post Url">
+             <input class="transition-all border-2 h-10 w-50 rounded-md hover:w-52 sm:hover:w-67 sm:w-65" required type="file" name="image" accept="image/*,video/*" placeholder="Post Url">
              <input class="transition-all border-2 h-10 w-50 rounded-md hover:w-52 sm:hover:w-67 sm:w-65" required type="text" name="title" placeholder="Title">
 
-             <button class="transition-all bg-black text-white font-bold h-10 w-50 hover:w-52 sm:hover:w-67 rounded-md sm:w-65">Add</button>
+             <button class=" transition-all bg-black text-white font-bold h-10 w-50 hover:w-52 sm:hover:w-67 rounded-md sm:w-65">Add</button>
            </div>
        </form>
      </div>

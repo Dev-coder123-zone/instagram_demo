@@ -1,4 +1,7 @@
-require("dotenv").config()
+if(process.env.NODE_ENV !== "production"){
+    require("dotenv").config();
+};
+
 const express = require("express");
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -6,11 +9,25 @@ const path = require("path");
 const passport = require("passport");
 const localStrategy = require("passport-local");
 const session = require("express-session");
+const MongoStore = require("connect-mongo").default;
 const {User} = require("./schema");
 const methodOverride = require("method-override")
 const flash = require("connect-flash");
+const multer = require("multer");
 
 
+// a mongodb session store for storing session data in the database 
+const store = MongoStore.create({
+    mongoUrl:process.env.ATLASDB_URI,
+    crypto:{
+        secret:process.env.SESSION_SECRET_KEY
+    },
+    touchAfter:24*3600
+});
+
+store.on("error",function(err){
+    console.log("Session store error",err)
+});
 
 const {
     router
@@ -19,9 +36,15 @@ const {
 
 // session base authetication and authorization because it is fast and secure
 app.use(session({
-    secret:process.env.SESSION_SECRET_KEY || "this is my secret key developer testing mode" ,
+    store:store,
+    secret:process.env.SESSION_SECRET_KEY ,
     resave:false,
-    saveUninitialized:true
+    saveUninitialized:true,
+    cookie:{
+        expires:Date.now() + 7 * 24 * 60 * 60 * 1000,
+        maxAge:7*24*60*60*1000,
+        httpOnly:true
+    }
 }));
 
 
@@ -44,7 +67,7 @@ app.use(express.json());
 // method-overide 
 // browser only know get request 
 //so we can use method-override to override the method like post to PATCH,PUT,DELETE and etc.
-app.use(methodOverride("_method"))
+app.use(methodOverride("_method"));
 
 // connect flash for flash messages
 app.use(flash());

@@ -71,14 +71,19 @@ const addNewPost = (req,res)=>{
 
 const addNewPostPostRoute = async (req,res,next)=>{
    try{
-    const {image,title} = req.body;
+       const {title} = req.body;
+       const {path,filename} = req.file;
+    
     const userPost=new Post({
-        image:image,
+        image:path,
+        filename:filename,
         title:title
     })
     
     userPost.owner=req.user;
     await userPost.save()
+    req.flash("postUpload","Post added successfully !");
+    
     return res.redirect("/api/user/instagram/home");
    }catch(err){
      next(err);
@@ -188,12 +193,23 @@ const userProfileFunction = async (req,res,next)=>{
         const {id} = req.params;
         const user = await User.findById(id);
         const posts = await Post.find({}).populate("owner");
+        const follow = await Follow.find({}).populate("to").populate("from");
+        let followingData = [];
         for(let post of posts){
             if(post.owner._id.toString() === user._id.toString()){
                  userPosts.push(post._id);
             }
         }
-        res.render("userProfile.ejs",{user,posts,id,userPosts});
+
+        for(let followData of follow){
+            if(followData.from._id.toString() === user._id.toString()){
+                followingData.push(followData.to._id)
+
+            }
+        }
+        console.log(followingData.length)
+        
+        res.render("userProfile.ejs",{user,posts,id,userPosts,followingData});
 
        }catch(err){
         next(err);
@@ -215,9 +231,10 @@ const statusFunction = (req,res)=>{
 
 const uploadStatusByUser = async (req,res,next)=>{
       try{
-         const {status} = req.body;
+         const {path,filename} = req.file;
          const userStatus = new Status({
-            status:status
+            status:path,
+            filename:filename
          });
          userStatus.statusOwner=req.user;
          await userStatus.save()
@@ -297,6 +314,47 @@ const randomPostReview = async (req,res,next)=>{
 };
 
 
+const threadFunction = async (req,res,next)=>{
+    try{   
+           const {id} = req.params;
+           const {threadenable} = req.body;
+           const user = await User.findById(id);
+           console.log(user);
+           console.log(threadenable)
+           req.flash("threadMsg","Send your thread progress!")
+           res.status(201).redirect("/api/user/instagram/user/notification")
+    }catch(err){
+        next(err)
+    }
+};
+
+
+const commentNotification = async (req,res,next)=>{
+       try{
+         const {postLikeId,currUserId} = req.params;
+         const {userLikeContent} = req.body;
+         const currPost = await Post.findById(postLikeId);
+         
+         const userComments = new Comment({
+            usercomment:userLikeContent,
+            commentowner:currUserId,
+         });
+         
+         userComments.post=currPost;
+         
+         await userComments.save();
+       
+         res.status(201).redirect("/api/user/instagram/user/notification");
+       }catch(err){
+          next(err); 
+       }
+};
+
+const networkIssueFunction = (req,res)=>{
+         req.flash("success","send your problem!")
+         res.status(200).redirect("/api/user/instagram/setting");
+}
+
 module.exports={
     home,
     signup,
@@ -319,5 +377,8 @@ module.exports={
     statusDetails,
     destroyStatus,
     statusCommentByUser,
-    randomPostReview
+    randomPostReview,
+    threadFunction,
+    commentNotification,
+    networkIssueFunction
 }
