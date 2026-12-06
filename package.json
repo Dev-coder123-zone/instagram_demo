@@ -24,8 +24,7 @@
     "start": "node app.js",
   
       
-    "dev:css": "npx @tailwindcss/cli -i ./src/input.css -o ./public/index.css ",
-  
+    "dev:css": "npx @tailwindcss/cli -i ./src/input.css -o ./public/index.css "  
       
     
   
