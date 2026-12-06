@@ -90,6 +90,8 @@ app.use((req,res,next)=>{
 });
 
 
-app.listen(PORT,()=>{
+app.listen(PORT || 3000,()=>{
     console.log(`server running on http://localhost:${PORT}`)
 });
+
+module.exports=app;
