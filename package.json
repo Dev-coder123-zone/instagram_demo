@@ -24,9 +24,7 @@
     "start": "node app.js",
   
       
-    "dev:css": "npx @tailwindcss/cli -i ./src/input.css -o ./public/index.css "  
-      
-    
+    "dev:css": "npx @tailwindcss/cli -i ./src/input.css -o ./public/index.css "
   
     },
   
@@ -41,7 +39,7 @@
     "dependencies": {
   
       
-    "cloudinary": "^1.41.3",
+    "cloudinary": "^2.11.0",
   
       
     "connect-flash": "^0.1.1",
