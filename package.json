@@ -24,10 +24,10 @@
     "start": "node app.js",
   
       
-    "dev:css": "npx @tailwindcss/cli -i ./src/input.css -o ./public/index.css --watch",
+    "dev:css": "npx @tailwindcss/cli -i ./src/input.css -o ./public/index.css ",
   
       
-    "build": "npm run build"
+    
   
     },
   
